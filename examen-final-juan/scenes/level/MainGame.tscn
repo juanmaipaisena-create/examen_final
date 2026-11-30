@@ -1,15 +1,90 @@
-[gd_scene format=3 uid="uid://cpska7bpjonm6"]
+[gd_scene format=4 uid="uid://cpska7bpjonm6"]
 
 [ext_resource type="PackedScene" uid="uid://dhmqqedkuyh8r" path="res://scenes/level/Ground.tscn" id="1_557l3"]
 [ext_resource type="PackedScene" uid="uid://dfbbfvc20e4cu" path="res://scenes/player/player.tscn" id="2_wmqow"]
+[ext_resource type="Texture2D" uid="uid://fqg8805nc6ui" path="res://assets/island/Terrain/Terrain (32x32).png" id="3_wmqow"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tl723"]
+texture = ExtResource("3_wmqow")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+4:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+15:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+4:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+4:2/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_557l3"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_tl723")
 
 [node name="MainGame" type="Node2D" unique_id=926111705]
 
 [node name="Ground" parent="." unique_id=287682658 instance=ExtResource("1_557l3")]
+visible = false
 position = Vector2(256, 250)
+disable_mode = 2
+
+[node name="CollisionShape2D" parent="Ground" index="0" unique_id=1299307249]
+position = Vector2(-8, -81)
+
+[node name="ColorRect" parent="Ground" index="1" unique_id=741807969]
+offset_left = -305.0
+offset_top = -98.0
+offset_right = 295.0
+offset_bottom = -66.0
 
 [node name="Player" parent="." unique_id=878979668 instance=ExtResource("2_wmqow")]
-position = Vector2(256, 250)
+position = Vector2(250, 307)
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1455028761]
+tile_map_data = PackedByteArray("AAAAAAoAAAABAAQAAAABAAoAAAABAAQAAAACAAoAAAABAAQAAAADAAoAAAABAAQAAAAEAAoAAAABAAQAAAAFAAoAAAABAAQAAAAGAAoAAAABAAQAAAAHAAoAAAABAAQAAAAIAAoAAAABAAQAAAAJAAoAAAABAAQAAAAKAAoAAAABAAQAAAALAAoAAAABAAQAAAAMAAoAAAABAAQAAAANAAoAAAABAAQAAAAOAAoAAAABAAQAAAD//woAAAABAAQAAAAPAAoAAAABAAQAAAAQAAoAAAABAAQAAAARAAoAAAABAAQAAAASAAoAAAABAAQAAAATAAoAAAABAAQAAAAUAAoAAAABAAQAAAAVAAoAAAABAAQAAAAWAAoAAAABAAQAAAAXAAoAAAABAAQAAAAYAAoAAAABAAQAAAAZAAoAAAABAAQAAAAaAAoAAAABAAQAAAAbAAoAAAABAAQAAAAcAAoAAAABAAQAAAAdAAoAAAABAAQAAAAeAAoAAAABAAQAAAAfAAoAAAACAAQAAAD+/woAAAABAAQAAAD9/woAAAABAAQAAAD8/woAAAABAAQAAAD7/woAAAABAAQAAAD6/woAAAABAAQAAAD5/woAAAABAAQAAAD4/woAAAABAAQAAAD3/woAAAABAAQAAAD2/woAAAABAAQAAAD1/woAAAABAAQAAAD0/woAAAABAAQAAADz/woAAAABAAQAAADy/woAAAABAAQAAADx/woAAAABAAQAAADw/woAAAAAAAQAAAA=")
+tile_set = SubResource("TileSet_557l3")
 
 [editable path="Ground"]
 [editable path="Player"]
