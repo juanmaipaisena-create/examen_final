@@ -1,8 +1,9 @@
 [gd_scene format=4 uid="uid://cpska7bpjonm6"]
 
 [ext_resource type="PackedScene" uid="uid://dfbbfvc20e4cu" path="res://scenes/player/player.tscn" id="2_wmqow"]
-[ext_resource type="Texture2D" uid="uid://dqddjt6pm00a8" path="res://assets/island/Back Palm Trees/Back Palm Tree Regular 02.png" id="3_tl723"]
+[ext_resource type="PackedScene" uid="uid://dmuotl26pvct8" path="res://scenes/items/Palm.tscn" id="3_tl723"]
 [ext_resource type="Texture2D" uid="uid://fqg8805nc6ui" path="res://assets/island/Terrain/Terrain (32x32).png" id="3_wmqow"]
+[ext_resource type="PackedScene" uid="uid://lrojpvgcujmp" path="res://scenes/items/Coin.tscn" id="4_tl723"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tl723"]
 texture = ExtResource("3_wmqow")
@@ -58,6 +59,7 @@ texture_region_size = Vector2i(32, 32)
 16:4/0 = 0
 1:4/0 = 0
 1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:3/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_557l3"]
 tile_size = Vector2i(32, 32)
@@ -69,42 +71,81 @@ sources/0 = SubResource("TileSetAtlasSource_tl723")
 [node name="Player" parent="." unique_id=878979668 instance=ExtResource("2_wmqow")]
 position = Vector2(250, 307)
 
+[node name="Sprite" parent="Player" index="0" unique_id=184823460]
+position = Vector2(-657, -5)
+
+[node name="CollisionShape2D" parent="Player" index="1" unique_id=322284289]
+position = Vector2(-657, -8)
+
+[node name="Camera2D" parent="Player" index="2" unique_id=1085113458]
+position = Vector2(-659, -10)
+
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1455028761]
-tile_map_data = PackedByteArray("AAAAAAoAAAABAAQAAAABAAoAAAABAAQAAAACAAoAAAABAAQAAAADAAoAAAABAAQAAAAEAAoAAAABAAQAAAAFAAoAAAABAAQAAAAGAAoAAAABAAQAAAAHAAoAAAABAAQAAAAIAAoAAAABAAQAAAAJAAoAAAABAAQAAAAKAAoAAAABAAQAAAALAAoAAAABAAQAAAAMAAoAAAABAAQAAAANAAoAAAABAAQAAAAOAAoAAAABAAQAAAD//woAAAABAAQAAAAPAAoAAAABAAQAAAAQAAoAAAABAAQAAAARAAoAAAABAAQAAAASAAoAAAABAAQAAAATAAoAAAABAAQAAAAUAAoAAAABAAQAAAAVAAoAAAABAAQAAAAWAAoAAAABAAQAAAAXAAoAAAABAAQAAAAYAAoAAAABAAQAAAAZAAoAAAABAAQAAAAaAAoAAAABAAQAAAAbAAoAAAABAAQAAAAcAAoAAAABAAQAAAAdAAoAAAABAAQAAAAeAAoAAAABAAQAAAAfAAoAAAACAAQAAAD+/woAAAABAAQAAAD9/woAAAABAAQAAAD8/woAAAABAAQAAAD7/woAAAABAAQAAAD6/woAAAABAAQAAAD5/woAAAABAAQAAAD4/woAAAABAAQAAAD3/woAAAABAAQAAAD2/woAAAABAAQAAAD1/woAAAABAAQAAAD0/woAAAABAAQAAADz/woAAAABAAQAAADy/woAAAABAAQAAADx/woAAAABAAQAAADw/woAAAAAAAQAAAALAAcAAAAEAAAAAAAMAAcAAAAEAAAAAAANAAcAAAAEAAAAAAARAAgAAAAEAAAAAAASAAgAAAAEAAAAAAARAAUAAAAEAAAAAAASAAUAAAAEAAAAAAATAAUAAAAEAAAAAAAUAAUAAAAEAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAEAAAAAAAKAAMAAAAEAAAAAAAMAAMAAAAEAAAAAAALAAMAAAAEAAAAAAANAAMAAAAEAAAAAAAGAAMAAAAEAAAAAAAEAAIAAAAEAAAAAAABAAEAAAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD8/wEAAAAEAAAAAAD2/wIAAAAEAAAAAAD3/wIAAAAEAAAAAAD4/wIAAAAEAAAAAAAWAAMAAAAEAAAAAAAYAAMAAAAEAAAAAAAbAAMAAAAEAAAAAAAcAAMAAAAEAAAAAAAeAAEAAAAEAAAAAAAfAAEAAAAEAAAAAAAgAAEAAAAEAAAAAAACAAUAAAAEAAAAAAADAAUAAAAEAAAAAAD//wUAAAAEAAAAAAD8/wUAAAAEAAAAAAD5/wQAAAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAoAAAADAAMAAAABAAoAAAABAAQAAAACAAoAAAABAAQAAAADAAoAAAABAAQAAAAEAAoAAAABAAQAAAAFAAoAAAABAAQAAAAGAAoAAAABAAQAAAAHAAoAAAABAAQAAAAIAAoAAAABAAQAAAAJAAoAAAABAAQAAAAKAAoAAAABAAQAAAALAAoAAAABAAQAAAAMAAoAAAABAAQAAAANAAoAAAABAAQAAAAOAAoAAAABAAQAAAD//woAAAABAAQAAAAPAAoAAAADAAMAAAAQAAoAAAADAAMAAAARAAoAAAABAAQAAAASAAoAAAABAAQAAAATAAoAAAABAAQAAAAUAAoAAAABAAQAAAAVAAoAAAABAAQAAAAWAAoAAAABAAQAAAAXAAoAAAABAAQAAAAYAAoAAAABAAQAAAAZAAoAAAABAAQAAAAaAAoAAAABAAQAAAAbAAoAAAABAAQAAAAcAAoAAAABAAQAAAAdAAoAAAABAAQAAAAeAAoAAAABAAQAAAAfAAoAAAACAAQAAAD+/woAAAABAAQAAAD9/woAAAABAAQAAAD8/woAAAABAAQAAAD7/woAAAABAAQAAAD6/woAAAABAAQAAAD5/woAAAABAAQAAAD4/woAAAABAAQAAAD3/woAAAABAAQAAAD2/woAAAABAAQAAAD1/woAAAABAAQAAAD0/woAAAABAAQAAADz/woAAAABAAQAAADy/woAAAABAAQAAADx/woAAAABAAQAAADw/woAAAAAAAQAAAALAAcAAAAEAAAAAAAMAAcAAAAEAAAAAAANAAcAAAAEAAAAAAARAAgAAAADAAMAAAASAAgAAAADAAMAAAARAAUAAAAEAAAAAAASAAUAAAAEAAAAAAATAAUAAAAEAAAAAAAUAAUAAAAEAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAEAAAAAAAKAAMAAAAEAAAAAAAMAAMAAAAEAAAAAAALAAMAAAAEAAAAAAANAAMAAAAEAAAAAAAGAAMAAAAEAAAAAAAEAAIAAAAEAAAAAAABAAEAAAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD8/wEAAAAEAAAAAAD2/wIAAAAEAAAAAAD3/wIAAAAEAAAAAAD4/wIAAAAEAAAAAAAWAAMAAAAEAAAAAAAYAAMAAAAEAAAAAAAbAAMAAAAEAAAAAAAcAAMAAAAEAAAAAAAeAAEAAAAEAAAAAAAfAAEAAAAEAAAAAAAgAAEAAAADAAMAAAACAAUAAAAEAAAAAAADAAUAAAAEAAAAAAD//wUAAAAEAAAAAAD8/wUAAAAEAAAAAAD5/wQAAAAEAAAAAAD1/wgAAAABAAQAAADx/wYAAAABAAQAAADy/wYAAAABAAQAAADz/wYAAAABAAQAAAD0/wQAAAABAAQAAAD1/wQAAAABAAQAAAAQAAcAAAADAAMAAAAPAAYAAAADAAMAAAAJAAgAAAABAAQAAAAZAAgAAAABAAQAAAAWAAcAAAABAAQAAAA=")
 tile_set = SubResource("TileSet_557l3")
 
-[node name="BackDecoration" type="Node2D" parent="." unique_id=446105793]
+[node name="BackDecoration" type="Node2D" parent="." unique_id=1750844321]
 
-[node name="Palm2D" type="Sprite2D" parent="BackDecoration" unique_id=77119812]
-position = Vector2(-204, 291)
-texture = ExtResource("3_tl723")
+[node name="Palm" parent="BackDecoration" unique_id=647391388 instance=ExtResource("3_tl723")]
+position = Vector2(389, 68)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D" unique_id=1038352235]
-position = Vector2(330, -2)
-texture = ExtResource("3_tl723")
+[node name="Palm2" parent="BackDecoration" unique_id=136339813 instance=ExtResource("3_tl723")]
+position = Vector2(176, 289)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D" unique_id=542073530]
-position = Vector2(368, -2)
-texture = ExtResource("3_tl723")
+[node name="Palm3" parent="BackDecoration" unique_id=1003776346 instance=ExtResource("3_tl723")]
+position = Vector2(47, 4)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D" unique_id=1064611822]
-position = Vector2(-509, -156)
-texture = ExtResource("3_tl723")
+[node name="Palm4" parent="BackDecoration" unique_id=25279159 instance=ExtResource("3_tl723")]
+position = Vector2(-196, 290)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D" unique_id=991987667]
-position = Vector2(633, 0)
-texture = ExtResource("3_tl723")
+[node name="Palm5" parent="BackDecoration" unique_id=642085050 instance=ExtResource("3_tl723")]
+position = Vector2(-270, 36)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D" unique_id=816858987]
-position = Vector2(168, 161)
-texture = ExtResource("3_tl723")
+[node name="Collections" type="Node2D" parent="." unique_id=1740775200]
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D" unique_id=1690741094]
-position = Vector2(-1087, -258)
-texture = ExtResource("3_tl723")
+[node name="Coin" parent="Collections" unique_id=81553 instance=ExtResource("4_tl723")]
+position = Vector2(-209, 118)
 
-[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D" unique_id=1225054422]
-position = Vector2(1335, -34)
-texture = ExtResource("3_tl723")
+[node name="Coin2" parent="Collections" unique_id=1415216735 instance=ExtResource("4_tl723")]
+position = Vector2(647, 310)
+
+[node name="Coin3" parent="Collections" unique_id=170094328 instance=ExtResource("4_tl723")]
+position = Vector2(395, 213)
+
+[node name="Coin4" parent="Collections" unique_id=773961139 instance=ExtResource("4_tl723")]
+position = Vector2(782, 85)
+
+[node name="Coin5" parent="Collections" unique_id=2036921837 instance=ExtResource("4_tl723")]
+position = Vector2(718, 85)
+
+[node name="Coin6" parent="Collections" unique_id=22697013 instance=ExtResource("4_tl723")]
+position = Vector2(-354, 119)
+
+[node name="Coin7" parent="Collections" unique_id=1661407071 instance=ExtResource("4_tl723")]
+position = Vector2(46, 22)
+
+[node name="Coin8" parent="Collections" unique_id=1018921417 instance=ExtResource("4_tl723")]
+position = Vector2(-78, 23)
+
+[node name="Coin9" parent="Collections" unique_id=547246423 instance=ExtResource("4_tl723")]
+position = Vector2(-124, 306)
+
+[node name="Coin10" parent="Collections" unique_id=1067922678 instance=ExtResource("4_tl723")]
+position = Vector2(623, 149)
+
+[node name="Coin11" parent="Collections" unique_id=2088752785 instance=ExtResource("4_tl723")]
+position = Vector2(104, 307)
+
+[node name="Coin12" parent="Collections" unique_id=526030024 instance=ExtResource("4_tl723")]
+position = Vector2(555, 150)
+
+[node name="Coin13" parent="Collections" unique_id=332744203 instance=ExtResource("4_tl723")]
+position = Vector2(330, 87)
+
+[node name="Coin14" parent="Collections" unique_id=2081659736 instance=ExtResource("4_tl723")]
+position = Vector2(78, 148)
+
+[node name="Coin15" parent="Collections" unique_id=830881973 instance=ExtResource("4_tl723")]
+position = Vector2(-447, 182)
 
 [editable path="Player"]
