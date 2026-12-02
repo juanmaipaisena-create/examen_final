@@ -1,11 +1,11 @@
 extends CharacterBody2D
 
 # Movimiento
-@export var speed: float = 150.0
-@export var jump_velocity: float = -320.0
+@export var speed: float = 200.0
+@export var jump_velocity: float = -360.0
 
 # Gravedad
-var gravity: float = 980.0
+var gravity: float = 800.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 
