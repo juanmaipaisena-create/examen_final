@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dmuotl26pvct8"]
+
+[ext_resource type="Texture2D" uid="uid://dqddjt6pm00a8" path="res://assets/island/Back Palm Trees/Back Palm Tree Regular 02.png" id="1_6vs6s"]
+
+[node name="Palm" type="Node2D" unique_id=647391388]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=485246037]
+texture = ExtResource("1_6vs6s")
