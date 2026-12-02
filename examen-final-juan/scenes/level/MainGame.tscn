@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cpska7bpjonm6"]
 
-[ext_resource type="PackedScene" uid="uid://dhmqqedkuyh8r" path="res://scenes/level/Ground.tscn" id="1_557l3"]
 [ext_resource type="PackedScene" uid="uid://dfbbfvc20e4cu" path="res://scenes/player/player.tscn" id="2_wmqow"]
+[ext_resource type="Texture2D" uid="uid://dqddjt6pm00a8" path="res://assets/island/Back Palm Trees/Back Palm Tree Regular 02.png" id="3_tl723"]
 [ext_resource type="Texture2D" uid="uid://fqg8805nc6ui" path="res://assets/island/Terrain/Terrain (32x32).png" id="3_wmqow"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tl723"]
@@ -11,6 +11,7 @@ texture_region_size = Vector2i(32, 32)
 1:0/0 = 0
 2:0/0 = 0
 4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 6:0/0 = 0
 7:0/0 = 0
 9:0/0 = 0
@@ -65,26 +66,45 @@ sources/0 = SubResource("TileSetAtlasSource_tl723")
 
 [node name="MainGame" type="Node2D" unique_id=926111705]
 
-[node name="Ground" parent="." unique_id=287682658 instance=ExtResource("1_557l3")]
-visible = false
-position = Vector2(256, 250)
-disable_mode = 2
-
-[node name="CollisionShape2D" parent="Ground" index="0" unique_id=1299307249]
-position = Vector2(-8, -81)
-
-[node name="ColorRect" parent="Ground" index="1" unique_id=741807969]
-offset_left = -305.0
-offset_top = -98.0
-offset_right = 295.0
-offset_bottom = -66.0
-
 [node name="Player" parent="." unique_id=878979668 instance=ExtResource("2_wmqow")]
 position = Vector2(250, 307)
 
 [node name="Terrain" type="TileMapLayer" parent="." unique_id=1455028761]
-tile_map_data = PackedByteArray("AAAAAAoAAAABAAQAAAABAAoAAAABAAQAAAACAAoAAAABAAQAAAADAAoAAAABAAQAAAAEAAoAAAABAAQAAAAFAAoAAAABAAQAAAAGAAoAAAABAAQAAAAHAAoAAAABAAQAAAAIAAoAAAABAAQAAAAJAAoAAAABAAQAAAAKAAoAAAABAAQAAAALAAoAAAABAAQAAAAMAAoAAAABAAQAAAANAAoAAAABAAQAAAAOAAoAAAABAAQAAAD//woAAAABAAQAAAAPAAoAAAABAAQAAAAQAAoAAAABAAQAAAARAAoAAAABAAQAAAASAAoAAAABAAQAAAATAAoAAAABAAQAAAAUAAoAAAABAAQAAAAVAAoAAAABAAQAAAAWAAoAAAABAAQAAAAXAAoAAAABAAQAAAAYAAoAAAABAAQAAAAZAAoAAAABAAQAAAAaAAoAAAABAAQAAAAbAAoAAAABAAQAAAAcAAoAAAABAAQAAAAdAAoAAAABAAQAAAAeAAoAAAABAAQAAAAfAAoAAAACAAQAAAD+/woAAAABAAQAAAD9/woAAAABAAQAAAD8/woAAAABAAQAAAD7/woAAAABAAQAAAD6/woAAAABAAQAAAD5/woAAAABAAQAAAD4/woAAAABAAQAAAD3/woAAAABAAQAAAD2/woAAAABAAQAAAD1/woAAAABAAQAAAD0/woAAAABAAQAAADz/woAAAABAAQAAADy/woAAAABAAQAAADx/woAAAABAAQAAADw/woAAAAAAAQAAAA=")
+tile_map_data = PackedByteArray("AAAAAAoAAAABAAQAAAABAAoAAAABAAQAAAACAAoAAAABAAQAAAADAAoAAAABAAQAAAAEAAoAAAABAAQAAAAFAAoAAAABAAQAAAAGAAoAAAABAAQAAAAHAAoAAAABAAQAAAAIAAoAAAABAAQAAAAJAAoAAAABAAQAAAAKAAoAAAABAAQAAAALAAoAAAABAAQAAAAMAAoAAAABAAQAAAANAAoAAAABAAQAAAAOAAoAAAABAAQAAAD//woAAAABAAQAAAAPAAoAAAABAAQAAAAQAAoAAAABAAQAAAARAAoAAAABAAQAAAASAAoAAAABAAQAAAATAAoAAAABAAQAAAAUAAoAAAABAAQAAAAVAAoAAAABAAQAAAAWAAoAAAABAAQAAAAXAAoAAAABAAQAAAAYAAoAAAABAAQAAAAZAAoAAAABAAQAAAAaAAoAAAABAAQAAAAbAAoAAAABAAQAAAAcAAoAAAABAAQAAAAdAAoAAAABAAQAAAAeAAoAAAABAAQAAAAfAAoAAAACAAQAAAD+/woAAAABAAQAAAD9/woAAAABAAQAAAD8/woAAAABAAQAAAD7/woAAAABAAQAAAD6/woAAAABAAQAAAD5/woAAAABAAQAAAD4/woAAAABAAQAAAD3/woAAAABAAQAAAD2/woAAAABAAQAAAD1/woAAAABAAQAAAD0/woAAAABAAQAAADz/woAAAABAAQAAADy/woAAAABAAQAAADx/woAAAABAAQAAADw/woAAAAAAAQAAAALAAcAAAAEAAAAAAAMAAcAAAAEAAAAAAANAAcAAAAEAAAAAAARAAgAAAAEAAAAAAASAAgAAAAEAAAAAAARAAUAAAAEAAAAAAASAAUAAAAEAAAAAAATAAUAAAAEAAAAAAAUAAUAAAAEAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAEAAAAAAAKAAMAAAAEAAAAAAAMAAMAAAAEAAAAAAALAAMAAAAEAAAAAAANAAMAAAAEAAAAAAAGAAMAAAAEAAAAAAAEAAIAAAAEAAAAAAABAAEAAAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD8/wEAAAAEAAAAAAD2/wIAAAAEAAAAAAD3/wIAAAAEAAAAAAD4/wIAAAAEAAAAAAAWAAMAAAAEAAAAAAAYAAMAAAAEAAAAAAAbAAMAAAAEAAAAAAAcAAMAAAAEAAAAAAAeAAEAAAAEAAAAAAAfAAEAAAAEAAAAAAAgAAEAAAAEAAAAAAACAAUAAAAEAAAAAAADAAUAAAAEAAAAAAD//wUAAAAEAAAAAAD8/wUAAAAEAAAAAAD5/wQAAAAEAAAAAAA=")
 tile_set = SubResource("TileSet_557l3")
 
-[editable path="Ground"]
+[node name="BackDecoration" type="Node2D" parent="." unique_id=446105793]
+
+[node name="Palm2D" type="Sprite2D" parent="BackDecoration" unique_id=77119812]
+position = Vector2(-204, 291)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D" unique_id=1038352235]
+position = Vector2(330, -2)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D" unique_id=542073530]
+position = Vector2(368, -2)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D" unique_id=1064611822]
+position = Vector2(-509, -156)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D" unique_id=991987667]
+position = Vector2(633, 0)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D" unique_id=816858987]
+position = Vector2(168, 161)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D" unique_id=1690741094]
+position = Vector2(-1087, -258)
+texture = ExtResource("3_tl723")
+
+[node name="Sprite2D" type="Sprite2D" parent="BackDecoration/Palm2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D/Sprite2D" unique_id=1225054422]
+position = Vector2(1335, -34)
+texture = ExtResource("3_tl723")
+
 [editable path="Player"]
