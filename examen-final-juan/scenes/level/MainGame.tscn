@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://lrojpvgcujmp" path="res://scenes/items/Coin.tscn" id="4_tl723"]
 [ext_resource type="PackedScene" uid="uid://dehwv6im7j4lf" path="res://scenes/items/Key.tscn" id="6_fwslo"]
 [ext_resource type="PackedScene" uid="uid://yolbhnvigw31" path="res://scenes/items/Treasure.tscn" id="7_8bl8l"]
+[ext_resource type="PackedScene" uid="uid://c8finlsdne2t5" path="res://scenes/level/ReturnZone.tscn" id="8_8bl8l"]
+[ext_resource type="PackedScene" uid="uid://bf1uspygxr582" path="res://scenes/enemies/Seashell.tscn" id="9_4gn05"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tl723"]
 texture = ExtResource("3_wmqow")
@@ -77,9 +79,6 @@ position = Vector2(250, 307)
 
 [node name="Sprite" parent="Player" index="0" unique_id=184823460]
 position = Vector2(-657, -5)
-
-[node name="ArmedSprite" parent="Player" index="1" unique_id=120227962]
-animation = &"Idle"
 
 [node name="CollisionShape2D" parent="Player" index="2" unique_id=322284289]
 position = Vector2(-657, -8)
@@ -185,9 +184,47 @@ offset_right = 115.0
 offset_bottom = 68.0
 text = "Buscar la llave"
 
+[node name="HealthLabel" type="Label" parent="HUD" unique_id=969554957]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -58.5
+offset_right = 58.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Vida: ♥ ♥ ♥"
+
+[node name="RestartButton" type="Button" parent="HUD" unique_id=987512394]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -15.5
+offset_right = 69.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Volver a Intentar"
+
+[node name="ProgressLabel" type="Label" parent="HUD" unique_id=434886084]
+offset_left = 66.0
+offset_top = 6.0
+offset_right = 151.0
+offset_bottom = 29.0
+text = "Coins: 0/10"
+
 [node name="GameObjects" type="Node2D" parent="." unique_id=1770292716]
 
 [node name="Treasure" parent="GameObjects" unique_id=849387427 instance=ExtResource("7_8bl8l")]
 position = Vector2(1006, 18)
+
+[node name="ReturnZone" parent="GameObjects" unique_id=1856699824 instance=ExtResource("8_8bl8l")]
+position = Vector2(-495, 224)
+
+[node name="Seashell" parent="GameObjects" unique_id=702908259 instance=ExtResource("9_4gn05")]
+position = Vector2(850, 300)
 
 [editable path="Player"]

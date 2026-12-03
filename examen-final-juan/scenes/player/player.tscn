@@ -265,7 +265,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("10_5mf0n")
 }],
-"loop": true,
+"loop": false,
 "name": &"Attack3",
 "speed": 10.0
 }, {
@@ -366,6 +366,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uniwh"]
 size = Vector2(20, 24)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3chqh"]
+size = Vector2(50, 24)
+
 [node name="Player" type="CharacterBody2D" unique_id=878979668]
 script = ExtResource("1_iqsei")
 
@@ -377,7 +380,7 @@ animation = &"Idle"
 visible = false
 position = Vector2(-657, -5)
 sprite_frames = SubResource("SpriteFrames_8qxvo")
-animation = &"Idle"
+animation = &"Attack3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=322284289]
 shape = SubResource("RectangleShape2D_uniwh")
@@ -387,3 +390,10 @@ limit_left = 0
 limit_top = 1536
 limit_right = 0
 limit_bottom = 288
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1413305035]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1064349895]
+position = Vector2(28, -1)
+shape = SubResource("RectangleShape2D_3chqh")
