@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bf1uspygxr582"]
+
+[ext_resource type="Texture2D" uid="uid://4c6yjc8bet1k" path="res://assets/enemies/Seashell Destroyed/1.png" id="1_6jkeh"]
+[ext_resource type="Script" uid="uid://sjs5v1ncscih" path="res://scripts/enemies/seashell.gd" id="1_va3ai"]
+[ext_resource type="PackedScene" uid="uid://d2034v0byrxpk" path="res://scenes/enemies/Pearl.tscn" id="2_tvj7f"]
+[ext_resource type="Texture2D" uid="uid://nify7404qdja" path="res://assets/enemies/Seashell Destroyed/2.png" id="2_va3ai"]
+[ext_resource type="Texture2D" uid="uid://drdkoe7jnftph" path="res://assets/enemies/Seashell Destroyed/3.png" id="3_tvj7f"]
+[ext_resource type="Texture2D" uid="uid://cdclk1j1sk5w6" path="res://assets/enemies/Seashell Destroyed/4.png" id="4_4qspf"]
+[ext_resource type="Texture2D" uid="uid://bq8tmnus6dcky" path="res://assets/enemies/Seashell Destroyed/5.png" id="5_evppx"]
+[ext_resource type="Texture2D" uid="uid://bjdbgv64vu766" path="res://assets/enemies/Seashell Fire/1.png" id="6_0e2n6"]
+[ext_resource type="Texture2D" uid="uid://cjteysfqwgnyo" path="res://assets/enemies/Seashell Fire/2.png" id="7_edaji"]
+[ext_resource type="Texture2D" uid="uid://c5lvsiix74lm0" path="res://assets/enemies/Seashell Fire/3.png" id="8_3dvna"]
+[ext_resource type="Texture2D" uid="uid://bxw2m44vgaxof" path="res://assets/enemies/Seashell Fire/4.png" id="9_1bbkr"]
+[ext_resource type="Texture2D" uid="uid://bsc715v3kx1vk" path="res://assets/enemies/Seashell Fire/5.png" id="10_06qej"]
+[ext_resource type="Texture2D" uid="uid://4wkvg3gma3ri" path="res://assets/enemies/Seashell Fire/6.png" id="11_m80ha"]
+[ext_resource type="Texture2D" uid="uid://cb0l021bx21kh" path="res://assets/enemies/Seashell Hit/1.png" id="12_13irh"]
+[ext_resource type="Texture2D" uid="uid://bf3lnaocongt7" path="res://assets/enemies/Seashell Hit/2.png" id="13_5w35x"]
+[ext_resource type="Texture2D" uid="uid://bfb11s84nh4iy" path="res://assets/enemies/Seashell Hit/3.png" id="14_6plnq"]
+[ext_resource type="Texture2D" uid="uid://ojhtyblpmlrs" path="res://assets/enemies/Seashell Hit/4.png" id="15_p7dvf"]
+[ext_resource type="Texture2D" uid="uid://bp1dujv05lu2s" path="res://assets/enemies/Seashell Idle/1.png" id="16_ki8jd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ycuyt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6jkeh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_va3ai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tvj7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4qspf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_evppx")
+}],
+"loop": false,
+"name": &"Seashell Destroyed",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_0e2n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_edaji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_3dvna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1bbkr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_06qej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_m80ha")
+}],
+"loop": true,
+"name": &"Seashell Fire",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_13irh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5w35x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6plnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_p7dvf")
+}],
+"loop": true,
+"name": &"Seashell Hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_ki8jd")
+}],
+"loop": true,
+"name": &"Seashell Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqmuu"]
+size = Vector2(32.5, 23)
+
+[node name="Seashell" type="Area2D" unique_id=702908259 groups=["enemies"]]
+script = ExtResource("1_va3ai")
+pearl_scene = ExtResource("2_tvj7f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=226216431]
+sprite_frames = SubResource("SpriteFrames_ycuyt")
+animation = &"Seashell Destroyed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=145906562]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_dqmuu")
+
+[node name="ShotPoint" type="Marker2D" parent="." unique_id=1522378944]
+position = Vector2(-13, 10)

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d2034v0byrxpk"]
+
+[ext_resource type="Script" uid="uid://lhnf3lhkea06" path="res://scripts/enemies/pearl.gd" id="1_8gbtm"]
+[ext_resource type="Texture2D" uid="uid://bbdkkiigtuxbl" path="res://assets/enemies/Pearl Idle/1.png" id="1_jomy5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8gbtm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jomy5")
+}],
+"loop": true,
+"name": &"Pearl Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5tddg"]
+radius = 3.6055512
+
+[node name="Pearl" type="Area2D" unique_id=797511907]
+script = ExtResource("1_8gbtm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=874705249]
+sprite_frames = SubResource("SpriteFrames_8gbtm")
+animation = &"Pearl Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1490085065]
+shape = SubResource("CircleShape2D_5tddg")

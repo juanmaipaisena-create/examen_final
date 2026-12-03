@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c8finlsdne2t5"]
+
+[ext_resource type="Script" uid="uid://bfw0tlgso75ak" path="res://scripts/game/return_zone.gd" id="1_tcwi4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_csyqa"]
+size = Vector2(201, 116)
+
+[node name="ReturnZone" type="Area2D" unique_id=1856699824]
+script = ExtResource("1_tcwi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1824444413]
+position = Vector2(90.5, 48)
+shape = SubResource("RectangleShape2D_csyqa")
