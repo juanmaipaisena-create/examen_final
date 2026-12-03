@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		update_animation()
 	# Atacar con E, solamente si tiene la espada
 	if Input.is_action_just_pressed("attack") and armed and not taking_hit and not attacking:
-		print("SE PRESIONÓ E")
+		print("SE USO E")
 		attack()
 	move_and_slide()
 
@@ -104,9 +104,6 @@ func take_damage(amount: int = 1) -> void:
 		return
 
 	current_health = max(0, current_health - amount)
-
-	print("¡El jugador recibió daño! Vida: ", current_health)
-
 	health_changed.emit(current_health, max_health)
 
 	# Activar invulnerabilidad
@@ -186,8 +183,6 @@ func hit_with_sword() -> void:
 	var attack_position := armed_sprite.global_position
 	attack_position.x += direction * 30.0
 
-	print("Posición del golpe: ", attack_position)
-
 	var enemies := get_tree().get_nodes_in_group("enemies")
 
 	for enemy in enemies:
@@ -197,9 +192,6 @@ func hit_with_sword() -> void:
 		if enemy is Node2D:
 			var distance := attack_position.distance_to(enemy.global_position)
 
-			print("Distancia a ", enemy.name, ": ", distance)
-
 			if distance <= sword_range:
 				if enemy.has_method("take_damage"):
 					enemy.take_damage(1)
-					print("¡Golpeaste a la almeja!")

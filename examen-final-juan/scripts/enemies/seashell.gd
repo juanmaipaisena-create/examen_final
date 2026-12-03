@@ -94,14 +94,13 @@ func take_damage(amount: int = 1) -> void:
 
 	if current_health > 0:
 		animated_sprite.play("Seashell Hit")
-		print("Almeja golpeada. Vida restante: ", current_health)
+		#print("Golpeada. Vida restante: ", current_health)
 	else:
 		destroy_enemy()
 
 func destroy_enemy() -> void:
 	destroyed = true
 	animated_sprite.play("Seashell Destroyed")
-	print("¡Almeja derrotada!")
 
 func _on_animation_finished() -> void:
 	if destroyed:

@@ -14,7 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 	var game = get_tree().current_scene
 
 	if game.collect_key():
-		print("¡Llave recogida!")
+		print("tenes la llave")
 		queue_free()
 	else:
-		print("Todavía no tenés suficientes monedas.")
+		print("Todavía no tenés suficientes monedas")
