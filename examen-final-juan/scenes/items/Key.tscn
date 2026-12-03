@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dehwv6im7j4lf"]
+
+[ext_resource type="Script" uid="uid://cckw5utcpmth3" path="res://scripts/game/key.gd" id="1_cmhkj"]
+[ext_resource type="Texture2D" uid="uid://b4dt3a5oktl6o" path="res://assets/items/Chest Key/Idle/1.png" id="1_wijdf"]
+[ext_resource type="Texture2D" uid="uid://igoltk6s4k30" path="res://assets/items/Chest Key/Idle/2.png" id="2_cmhkj"]
+[ext_resource type="Texture2D" uid="uid://de4qwh7ijg2n3" path="res://assets/items/Chest Key/Idle/3.png" id="3_egl10"]
+[ext_resource type="Texture2D" uid="uid://eaakipuao58e" path="res://assets/items/Chest Key/Idle/4.png" id="4_13pc5"]
+[ext_resource type="Texture2D" uid="uid://bkjknesejhh5h" path="res://assets/items/Chest Key/Idle/5.png" id="5_f5rde"]
+[ext_resource type="Texture2D" uid="uid://cr57dhdef2i0m" path="res://assets/items/Chest Key/Idle/6.png" id="6_virdt"]
+[ext_resource type="Texture2D" uid="uid://cwsv56ubkryi7" path="res://assets/items/Chest Key/Idle/7.png" id="7_r7edh"]
+[ext_resource type="Texture2D" uid="uid://b6plju01nplwr" path="res://assets/items/Chest Key/Idle/8.png" id="8_5bti2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gy4xg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wijdf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cmhkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_egl10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_13pc5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f5rde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_virdt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_r7edh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_5bti2")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wijdf"]
+
+[node name="Key" type="Area2D" unique_id=862483098]
+script = ExtResource("1_cmhkj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=773635817]
+sprite_frames = SubResource("SpriteFrames_gy4xg")
+animation = &"Idle"
+frame = 2
+frame_progress = 0.96221364
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=851990372]
+shape = SubResource("RectangleShape2D_wijdf")

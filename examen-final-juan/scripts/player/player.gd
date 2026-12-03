@@ -6,8 +6,17 @@ extends CharacterBody2D
 
 # Gravedad
 var gravity: float = 800.0
+#estado armado del player
+var armed: bool = false
 
 @onready var sprite: AnimatedSprite2D = $Sprite
+@onready var armed_sprite: AnimatedSprite2D = $ArmedSprite
+
+func _ready() -> void:
+	# Al comenzar, mostrar solamente el personaje normal
+	sprite.visible = true
+	armed_sprite.visible = false
+
 
 func _physics_process(delta: float) -> void:
 	# Aplicar gravedad
@@ -22,24 +31,64 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = jump_velocity
 
-	# Orientar personaje
+	# Orientar ambos personajes
 	if direction != 0:
 		sprite.flip_h = direction < 0
+		armed_sprite.flip_h = direction < 0
 
 	# Actualizar animación
 	update_animation()
-
 	# Aplicar movimiento
 	move_and_slide()
 
+
 func update_animation() -> void:
-	#si no esta en el suelo
+	# Elegir qué sprite está activo
+	var current_sprite: AnimatedSprite2D
+
+	if armed:
+		current_sprite = armed_sprite
+	else:
+		current_sprite = sprite
+
+	# Animaciones en el aire
 	if not is_on_floor():
 		if velocity.y < 0:
-			sprite.play("Jump")
+			current_sprite.play("Jump")
 		else:
-			sprite.play("Fall")
+			current_sprite.play("Fall")
+
+	# Animación caminando
 	elif abs(velocity.x) > 0:
-		sprite.play("Run")
+		current_sprite.play("Run")
+
+	# Animación quieto
 	else:
-		sprite.play("Idle")
+		current_sprite.play("Idle")
+
+#func equip_sword() -> void:
+	## Activar estado armado
+	#armed = true
+#
+	## Cambiar el personaje visible
+	#sprite.visible = false
+	#armed_sprite.visible = true
+#
+	## Actualizar la animación
+	#update_animation()
+
+
+func equip_sword() -> void:
+	print("Equipando espada...")
+
+	armed = true
+
+	armed_sprite.visible = true
+	armed_sprite.play("Idle")
+
+	sprite.visible = false
+
+	print("Sprite normal visible: ", sprite.visible)
+	print("Sprite armado visible: ", armed_sprite.visible)
+	print("Posición armado: ", armed_sprite.position)
+	print("Posición normal: ", sprite.position)
