@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://yolbhnvigw31" path="res://scenes/items/Treasure.tscn" id="7_8bl8l"]
 [ext_resource type="PackedScene" uid="uid://c8finlsdne2t5" path="res://scenes/level/ReturnZone.tscn" id="8_8bl8l"]
 [ext_resource type="PackedScene" uid="uid://bf1uspygxr582" path="res://scenes/enemies/Seashell.tscn" id="9_4gn05"]
+[ext_resource type="AudioStream" uid="uid://bbfgel3gtxo7k" path="res://assets/audio/W&W - OIIA OIIA (Spinning Cat).mp3" id="10_423jx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tl723"]
 texture = ExtResource("3_wmqow")
@@ -226,5 +227,28 @@ position = Vector2(-495, 224)
 
 [node name="Seashell" parent="GameObjects" unique_id=702908259 instance=ExtResource("9_4gn05")]
 position = Vector2(850, 300)
+
+[node name="Seashell2" parent="GameObjects" unique_id=1008673707 instance=ExtResource("9_4gn05")]
+position = Vector2(399, 77)
+
+[node name="Seashell3" parent="GameObjects" unique_id=1283613953 instance=ExtResource("9_4gn05")]
+position = Vector2(-62, 301)
+
+[node name="Seashell4" parent="GameObjects" unique_id=1072449963 instance=ExtResource("9_4gn05")]
+position = Vector2(-239, 45)
+
+[node name="Seashell5" parent="GameObjects" unique_id=1186137475 instance=ExtResource("9_4gn05")]
+position = Vector2(-112, 139)
+
+[node name="Seashell6" parent="GameObjects" unique_id=1117506648 instance=ExtResource("9_4gn05")]
+position = Vector2(429, 207)
+
+[node name="Seashell7" parent="GameObjects" unique_id=121453693 instance=ExtResource("9_4gn05")]
+position = Vector2(588, 140)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=806551851]
+stream = ExtResource("10_423jx")
+volume_db = -10.0
+autoplay = true
 
 [editable path="Player"]
