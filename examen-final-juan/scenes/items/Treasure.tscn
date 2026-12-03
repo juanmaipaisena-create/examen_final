@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://yolbhnvigw31"]
+
+[ext_resource type="Script" uid="uid://c5fbtgcsg0sbk" path="res://scripts/game/treasure.gd" id="1_84o8n"]
+[ext_resource type="Texture2D" uid="uid://cgt6qcficywpw" path="res://assets/items/Chest/Idle/1.png" id="1_g2mkc"]
+[ext_resource type="Texture2D" uid="uid://biiy7tic2liae" path="res://assets/items/Chest/Unlocked/8.png" id="2_3x524"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84o8n"]
+size = Vector2(32, 24)
+
+[node name="Treasure" type="Area2D" unique_id=849387427]
+script = ExtResource("1_84o8n")
+open_texture = ExtResource("2_3x524")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1003734458]
+texture = ExtResource("1_g2mkc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=925886208]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_84o8n")
